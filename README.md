@@ -66,6 +66,10 @@ humidity, precipitation, snow water equivalent, and global, diffuse and beam irr
 
 **Only on a suitable plan:** power and energy forecast as a `(min)`/`(max)` pair.
 
+The irradiance sensors (global, diffuse, beam) carry the whole curve in their `forecast`
+attribute, like the temperature sensor, for example to anticipate solar gains in a heating
+automation. The attribute is not recorded.
+
 ### Weather
 
 Each site also gets a weather entity named after the site (e.g. `weather.my_roof`), built
