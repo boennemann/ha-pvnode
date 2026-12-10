@@ -59,7 +59,11 @@ Each site becomes a device, each roof surface its own sub-device.
 | Energy this / next hour | Wh | short-term window |
 | Temperature forecast, weather code | °C, WMO | site-wide |
 
-The number of day sensors follows your plan.
+The number of day sensors follows your plan. Each day sensor also carries the day's
+`energy_clearsky` and, on a plan with the variability band, `energy_min`/`energy_max`.
+
+Snow water equivalent is the snow lying on the ground (in mm of water), not snowfall per
+period, so it keeps long-term statistics like a level.
 
 **Disabled by default**, individually enabled in the entity registry: wind speed, relative
 humidity, precipitation, snow water equivalent, and global, diffuse and beam irradiance.
@@ -142,7 +146,8 @@ same production would be counted twice.
 Home Assistant ships no built-in card for forecast curves. The usual route is the
 [ApexCharts card](https://github.com/RomRider/apexcharts-card) from HACS.
 
-Every power sensor carries its full time series in the `forecast` attribute. Each
+Every sensor with a curve (power, temperature, irradiance, snow water equivalent) carries
+its full time series in the `forecast` attribute. Each
 `datetime` is the end of the 15-minute period the paired value is the mean over:
 
 ```yaml
