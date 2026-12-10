@@ -22,7 +22,9 @@ from custom_components.pvnode.api import ForecastResult, RequestLimit
 
 from .conftest import load_forecast, setup_integration
 
-NOW = datetime(2026, 12, 10, 11, 7, tzinfo=UTC)  # 12:07 in Berlin, sun up
+# 12:07 in Berlin, sun up. Seconds and microseconds on purpose: the clock rarely sits
+# on a whole minute, and the current hour must still floor to 11:00:00 exactly.
+NOW = datetime(2026, 12, 10, 11, 7, 13, 456789, tzinfo=UTC)
 SLOT = timedelta(minutes=15)
 
 

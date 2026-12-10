@@ -156,7 +156,9 @@ def _hour_start(slot_end: datetime, tz: tzinfo) -> datetime:
     """
     start = (slot_end - _SLOT).astimezone(UTC)
     local = start.astimezone(tz)
-    return start - timedelta(minutes=local.minute, seconds=local.second)
+    return start - timedelta(
+        minutes=local.minute, seconds=local.second, microseconds=local.microsecond
+    )
 
 
 def hourly_forecast(data: PvnodeData, night: _NightCheck) -> list[Forecast]:
